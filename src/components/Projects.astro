@@ -1,0 +1,118 @@
+---
+import type { PortfolioContent } from "../data/portfolio";
+
+interface Props {
+	projects: PortfolioContent["projects"];
+}
+
+const { projects } = Astro.props;
+const featured = projects.items.filter((item) => item.featured);
+const secondary = projects.items.filter((item) => !item.featured);
+---
+
+<section id="proyectos" class="scroll-mt-24 pt-12 border-t border-border/60 flex flex-col gap-6">
+	<h2 class="font-display font-bold text-2xl text-ink">
+		{projects.title}
+	</h2>
+
+	{
+		featured.map((project) => (
+			<article class="rounded-lg border border-accent/40 bg-surface-card p-6 flex flex-col gap-4">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<span class="font-mono text-xs text-accent">
+						{projects.featuredLabel} · {project.category}
+					</span>
+					<div class="flex items-center gap-3 text-sm">
+						<a
+							href={project.repoUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="text-ink hover:text-accent underline underline-offset-4 transition-colors"
+						>
+							{projects.repoLabel}
+						</a>
+						{project.demoUrl && (
+							<a
+								href={project.demoUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-accent hover:text-accent-hover underline underline-offset-4 transition-colors"
+							>
+								{projects.demoLabel}
+							</a>
+						)}
+					</div>
+				</div>
+
+				<div class="flex flex-col gap-2 max-w-2xl">
+					<h3 class="font-display font-semibold text-xl text-ink">
+						{project.name}
+					</h3>
+					<p class="text-sm sm:text-base text-ink-muted leading-relaxed text-pretty">
+						{project.summary}
+					</p>
+				</div>
+
+				<ul class="flex flex-wrap gap-2">
+					{project.stack.map((tech) => (
+						<li class="px-2.5 py-0.5 rounded bg-surface-subtle font-mono text-xs text-ink">
+							{tech}
+						</li>
+					))}
+				</ul>
+			</article>
+		))
+	}
+
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+		{
+			secondary.map((project) => (
+				<article class="rounded-lg border border-border/80 bg-surface-card p-5 flex flex-col justify-between gap-4">
+					<div class="flex flex-col gap-2">
+						<div class="flex items-center justify-between gap-2">
+							<h3 class="font-display font-semibold text-base text-ink">
+								{project.name}
+							</h3>
+							<span class="font-mono text-xs text-ink-muted shrink-0">
+								{project.category}
+							</span>
+						</div>
+						<p class="text-sm text-ink-muted leading-relaxed text-pretty">
+							{project.summary}
+						</p>
+					</div>
+
+					<div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/50">
+						<ul class="flex flex-wrap gap-1.5">
+							{project.stack.map((tech) => (
+								<li class="px-2 py-0.5 rounded bg-surface-subtle font-mono text-xs text-ink">
+									{tech}
+								</li>
+							))}
+						</ul>
+						<div class="flex items-center gap-3 text-xs font-medium shrink-0">
+							<a
+								href={project.repoUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-ink hover:text-accent underline underline-offset-4 transition-colors"
+							>
+								{projects.repoLabel}
+							</a>
+							{project.demoUrl && (
+								<a
+									href={project.demoUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="text-accent hover:text-accent-hover underline underline-offset-4 transition-colors"
+								>
+									{projects.demoLabel}
+								</a>
+							)}
+						</div>
+					</div>
+				</article>
+			))
+		}
+	</div>
+</section>

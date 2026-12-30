@@ -1,0 +1,383 @@
+---
+import type { PortfolioContent } from "../data/portfolio";
+
+interface Props {
+	hero: PortfolioContent["hero"];
+	role: string;
+}
+
+const { hero, role } = Astro.props;
+---
+
+<section id="inicio" class="relative scroll-mt-24 pt-6 sm:pt-12 flex flex-col gap-6 overflow-hidden">
+	<div
+		aria-hidden="true"
+		class="hero-bg-scale pointer-events-none select-none hidden md:flex items-center justify-end absolute inset-y-0 right-0 w-[46%] z-0 opacity-50 dark:opacity-40"
+	>
+		<svg
+			viewBox="0 0 360 280"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+			class="w-full max-w-[360px] h-auto text-accent"
+		>
+			<!-- Subtle architectural dot grid -->
+			<defs>
+				<pattern id="scale-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+					<circle cx="1" cy="1" r="0.8" fill="currentColor" opacity="0.22" />
+				</pattern>
+			</defs>
+			<rect width="360" height="280" fill="url(#scale-grid)" />
+
+			<!-- Incoming traffic line into Load Balancer -->
+			<path d="M 10 140 L 66 140" stroke="currentColor" stroke-width="1.2" opacity="0.35" />
+			<path
+				d="M 10 140 L 66 140"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-dasharray="6 18"
+				class="flow-line"
+			/>
+
+			<!-- Load Balancer node -->
+			<g transform="translate(66, 118)">
+				<rect
+					width="62"
+					height="44"
+					rx="6"
+					stroke="currentColor"
+					stroke-width="1.2"
+					fill="var(--surface)"
+					fill-opacity="0.7"
+				/>
+				<text
+					x="31"
+					y="20"
+					text-anchor="middle"
+					fill="currentColor"
+					font-family="var(--font-mono)"
+					font-size="9"
+					opacity="0.9"
+				>
+					LB
+				</text>
+				<text
+					x="31"
+					y="33"
+					text-anchor="middle"
+					fill="var(--ink-muted)"
+					font-family="var(--font-mono)"
+					font-size="7.5"
+					opacity="0.75"
+				>
+					ingress
+				</text>
+			</g>
+
+			<!-- Branch paths to 4 horizontal replicas -->
+			<!-- Pod 1 (always active) -->
+			<path
+				d="M 128 140 C 166 140, 166 44, 214 44"
+				stroke="currentColor"
+				stroke-width="1.1"
+				opacity="0.28"
+			/>
+			<path
+				d="M 128 140 C 166 140, 166 44, 214 44"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-dasharray="6 24"
+				class="flow-line"
+			/>
+
+			<!-- Pod 2 (always active) -->
+			<path
+				d="M 128 140 C 166 140, 166 108, 214 108"
+				stroke="currentColor"
+				stroke-width="1.1"
+				opacity="0.28"
+			/>
+			<path
+				d="M 128 140 C 166 140, 166 108, 214 108"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-dasharray="6 24"
+				class="flow-line flow-delay-1"
+			/>
+
+			<!-- Pod 3 (autoscales out & in) -->
+			<path
+				d="M 128 140 C 166 140, 166 172, 214 172"
+				stroke="currentColor"
+				stroke-width="1.1"
+				stroke-dasharray="3 3"
+				opacity="0.2"
+			/>
+			<path
+				d="M 128 140 C 166 140, 166 172, 214 172"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-dasharray="6 24"
+				class="flow-line scale-tier-1"
+			/>
+
+			<!-- Pod 4 (autoscales at peak) -->
+			<path
+				d="M 128 140 C 166 140, 166 236, 214 236"
+				stroke="currentColor"
+				stroke-width="1.1"
+				stroke-dasharray="3 3"
+				opacity="0.18"
+			/>
+			<path
+				d="M 128 140 C 166 140, 166 236, 214 236"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-dasharray="6 24"
+				class="flow-line scale-tier-2"
+			/>
+
+			<!-- Replica 1 -->
+			<g transform="translate(214, 24)">
+				<rect
+					width="112"
+					height="40"
+					rx="6"
+					stroke="currentColor"
+					stroke-width="1.2"
+					fill="var(--surface)"
+					fill-opacity="0.7"
+				/>
+				<circle cx="14" cy="20" r="3" fill="currentColor" />
+				<text
+					x="24"
+					y="18"
+					fill="currentColor"
+					font-family="var(--font-mono)"
+					font-size="8.5"
+				>
+					replica-01
+				</text>
+				<text
+					x="24"
+					y="30"
+					fill="var(--ink-muted)"
+					font-family="var(--font-mono)"
+					font-size="7.5"
+					opacity="0.75"
+				>
+					ready · 1/1
+				</text>
+			</g>
+
+			<!-- Replica 2 -->
+			<g transform="translate(214, 88)">
+				<rect
+					width="112"
+					height="40"
+					rx="6"
+					stroke="currentColor"
+					stroke-width="1.2"
+					fill="var(--surface)"
+					fill-opacity="0.7"
+				/>
+				<circle cx="14" cy="20" r="3" fill="currentColor" />
+				<text
+					x="24"
+					y="18"
+					fill="currentColor"
+					font-family="var(--font-mono)"
+					font-size="8.5"
+				>
+					replica-02
+				</text>
+				<text
+					x="24"
+					y="30"
+					fill="var(--ink-muted)"
+					font-family="var(--font-mono)"
+					font-size="7.5"
+					opacity="0.75"
+				>
+					ready · 1/1
+				</text>
+			</g>
+
+			<!-- Replica 3 (scales out) -->
+			<g transform="translate(214, 152)" class="scale-tier-1">
+				<rect
+					width="112"
+					height="40"
+					rx="6"
+					stroke="currentColor"
+					stroke-width="1.2"
+					fill="var(--surface)"
+					fill-opacity="0.7"
+				/>
+				<circle cx="14" cy="20" r="3" fill="currentColor" />
+				<text
+					x="24"
+					y="18"
+					fill="currentColor"
+					font-family="var(--font-mono)"
+					font-size="8.5"
+				>
+					replica-03
+				</text>
+				<text
+					x="24"
+					y="30"
+					fill="var(--ink-muted)"
+					font-family="var(--font-mono)"
+					font-size="7.5"
+					opacity="0.75"
+				>
+					autoscale +1
+				</text>
+			</g>
+
+			<!-- Replica 4 (scales out at peak) -->
+			<g transform="translate(214, 216)" class="scale-tier-2">
+				<rect
+					width="112"
+					height="40"
+					rx="6"
+					stroke="currentColor"
+					stroke-width="1.2"
+					fill="var(--surface)"
+					fill-opacity="0.7"
+				/>
+				<circle cx="14" cy="20" r="3" fill="currentColor" />
+				<text
+					x="24"
+					y="18"
+					fill="currentColor"
+					font-family="var(--font-mono)"
+					font-size="8.5"
+				>
+					replica-04
+				</text>
+				<text
+					x="24"
+					y="30"
+					fill="var(--ink-muted)"
+					font-family="var(--font-mono)"
+					font-size="7.5"
+					opacity="0.75"
+				>
+					autoscale +2
+				</text>
+			</g>
+		</svg>
+	</div>
+
+	<div class="relative z-10 flex flex-col gap-4 max-w-xl">
+		<p class="font-mono text-xs text-accent">
+			{role}
+		</p>
+		<h1 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-ink text-balance leading-tight">
+			{hero.title}
+		</h1>
+		<p class="text-base sm:text-lg text-ink-muted leading-relaxed text-pretty">
+			{hero.subtitle}
+		</p>
+	</div>
+
+	<div class="relative z-10 flex flex-wrap items-center gap-3">
+		<a
+			href="#contacto"
+			class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-accent text-accent-ink text-sm font-medium hover:bg-accent-hover transition-colors"
+		>
+			{hero.ctaPrimary}
+		</a>
+		<a
+			href="#proyectos"
+			class="inline-flex items-center justify-center px-4 py-2.5 rounded border border-border bg-surface-card text-ink text-sm font-medium hover:bg-surface-subtle transition-colors"
+		>
+			{hero.ctaSecondary}
+		</a>
+	</div>
+</section>
+
+<style>
+	.hero-bg-scale {
+		mask-image: linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%);
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			black 22%,
+			black 88%,
+			transparent 100%
+		);
+	}
+
+	.flow-line {
+		animation: dash-flow 1.8s linear infinite;
+	}
+
+	.flow-delay-1 {
+		animation-delay: -0.9s;
+	}
+
+	.scale-tier-1 {
+		animation:
+			dash-flow 1.8s linear infinite,
+			hpa-tier-1 9s ease-in-out infinite;
+	}
+
+	.scale-tier-2 {
+		animation:
+			dash-flow 1.8s linear infinite,
+			hpa-tier-2 9s ease-in-out infinite;
+	}
+
+	@keyframes dash-flow {
+		from {
+			stroke-dashoffset: 30;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes hpa-tier-1 {
+		0%,
+		14% {
+			opacity: 0.16;
+		}
+		24%,
+		74% {
+			opacity: 1;
+		}
+		86%,
+		100% {
+			opacity: 0.16;
+		}
+	}
+
+	@keyframes hpa-tier-2 {
+		0%,
+		34% {
+			opacity: 0.12;
+		}
+		44%,
+		64% {
+			opacity: 1;
+		}
+		76%,
+		100% {
+			opacity: 0.12;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.flow-line,
+		.scale-tier-1,
+		.scale-tier-2 {
+			animation: none;
+		}
+		.scale-tier-1,
+		.scale-tier-2 {
+			opacity: 0.7;
+		}
+	}
+</style>

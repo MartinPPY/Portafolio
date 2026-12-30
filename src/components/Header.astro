@@ -1,0 +1,196 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { Icon } from "astro-icon/components";
+import type { Locale, PortfolioContent } from "../data/portfolio";
+
+interface Props {
+	lang: Locale;
+	content: PortfolioContent;
+}
+
+const { lang, content } = Astro.props;
+const targetLocale: Locale = lang === "es" ? "en" : "es";
+const switchHref = getRelativeLocaleUrl(targetLocale, "");
+
+const navLinks = [
+	{ href: "#sobre-mi", label: content.nav.about },
+	{ href: "#experiencia", label: content.nav.experience },
+	{ href: "#proyectos", label: content.nav.projects },
+	{ href: "#tecnologias", label: content.nav.technologies },
+	{ href: "#estudios", label: content.nav.education },
+	{ href: "#contacto", label: content.nav.contact },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border/70 bg-surface/90 backdrop-blur">
+	<div class="max-w-4xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+		<a
+			href="#inicio"
+			class="font-display font-bold text-base text-ink hover:text-accent transition-colors shrink-0"
+		>
+			{content.profile.name}
+		</a>
+
+		<nav aria-label="Principal" class="hidden md:flex items-center gap-6">
+			{
+				navLinks.map((link) => (
+					<a
+						href={link.href}
+						data-nav-target={link.href.slice(1)}
+						class="nav-link text-sm text-ink-muted hover:text-ink transition-colors"
+					>
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<div class="flex items-center gap-2 shrink-0">
+			<a
+				href={switchHref}
+				class="inline-flex items-center justify-center h-9 px-2.5 rounded border border-border bg-surface-card text-xs font-mono text-ink hover:bg-surface-subtle transition-colors"
+			>
+				{content.nav.langSwitchLabel}
+			</a>
+
+			<button
+				id="theme-toggle"
+				type="button"
+				aria-label={content.nav.themeToggle}
+				class="inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface-card text-ink hover:bg-surface-subtle transition-colors"
+			>
+				<Icon name="lucide:moon" class="w-4 h-4 dark:hidden" aria-hidden="true" />
+				<Icon name="lucide:sun" class="w-4 h-4 hidden dark:block" aria-hidden="true" />
+			</button>
+
+			<button
+				id="mobile-nav-toggle"
+				type="button"
+				aria-label={content.nav.menuToggle}
+				aria-expanded="false"
+				aria-controls="mobile-nav"
+				class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface-card text-ink hover:bg-surface-subtle transition-colors"
+			>
+				<Icon name="lucide:menu" id="icon-menu" class="w-4 h-4" aria-hidden="true" />
+				<Icon name="lucide:x" id="icon-close" class="w-4 h-4 hidden" aria-hidden="true" />
+			</button>
+		</div>
+	</div>
+
+	<nav
+		id="mobile-nav"
+		aria-label="Móvil"
+		hidden
+		class="md:hidden border-t border-border/70 bg-surface-card px-5 py-3 flex flex-col gap-1"
+	>
+		{
+			navLinks.map((link) => (
+				<a
+					href={link.href}
+					data-nav-target={link.href.slice(1)}
+					class="nav-link mobile-nav-link py-2 text-sm text-ink-muted hover:text-ink transition-colors"
+				>
+					{link.label}
+				</a>
+			))
+		}
+	</nav>
+</header>
+
+<script>
+	const themeBtn = document.getElementById("theme-toggle");
+
+	function syncThemePressed() {
+		const isDark = document.documentElement.classList.contains("dark");
+		themeBtn?.setAttribute("aria-pressed", String(isDark));
+	}
+
+	syncThemePressed();
+
+	themeBtn?.addEventListener("click", () => {
+		const nextDark = !document.documentElement.classList.contains("dark");
+		document.documentElement.classList.toggle("dark", nextDark);
+		localStorage.setItem("theme", nextDark ? "dark" : "light");
+		syncThemePressed();
+	});
+
+	const menuBtn = document.getElementById("mobile-nav-toggle");
+	const iconMenu = document.getElementById("icon-menu");
+	const iconClose = document.getElementById("icon-close");
+	const mobileNav = document.getElementById("mobile-nav");
+
+	function setMenuOpen(open: boolean) {
+		if (!mobileNav) return;
+		mobileNav.hidden = !open;
+		menuBtn?.setAttribute("aria-expanded", String(open));
+		iconMenu?.classList.toggle("hidden", open);
+		iconClose?.classList.toggle("hidden", !open);
+	}
+
+	menuBtn?.addEventListener("click", () => {
+		setMenuOpen(Boolean(mobileNav?.hidden));
+	});
+
+	document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+		link.addEventListener("click", () => setMenuOpen(false));
+	});
+
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "Escape" && mobileNav && !mobileNav.hidden) {
+			setMenuOpen(false);
+		}
+	});
+
+	const navLinkEls = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav-link"));
+	const sectionIds = Array.from(
+		new Set(navLinkEls.map((el) => el.getAttribute("data-nav-target")).filter(Boolean) as string[]),
+	);
+	const sections = sectionIds
+		.map((id) => document.getElementById(id))
+		.filter((el): el is HTMLElement => Boolean(el));
+
+	function setActiveSection(activeId: string | null) {
+		navLinkEls.forEach((link) => {
+			const isActive = link.getAttribute("data-nav-target") === activeId;
+			link.classList.toggle("text-accent", isActive);
+			link.classList.toggle("font-medium", isActive);
+			link.classList.toggle("text-ink-muted", !isActive);
+			if (isActive) {
+				link.setAttribute("aria-current", "location");
+			} else {
+				link.removeAttribute("aria-current");
+			}
+		});
+	}
+
+	if (sections.length) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const visible = entries
+					.filter((entry) => entry.isIntersecting)
+					.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+				if (visible.length) {
+					setActiveSection(visible[0].target.id);
+				}
+			},
+			{ rootMargin: "-20% 0px -65% 0px", threshold: 0 },
+		);
+
+		sections.forEach((section) => observer.observe(section));
+
+		window.addEventListener(
+			"scroll",
+			() => {
+				if (window.scrollY < 120) {
+					setActiveSection(null);
+				} else if (
+					window.innerHeight + window.scrollY >=
+					document.documentElement.scrollHeight - 24
+				) {
+					setActiveSection(sections[sections.length - 1].id);
+				}
+			},
+			{ passive: true },
+		);
+	}
+</script>

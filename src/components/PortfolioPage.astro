@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import About from "./About.astro";
+import Experience from "./Experience.astro";
+import Projects from "./Projects.astro";
+import Technologies from "./Technologies.astro";
+import Education from "./Education.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+import { portfolio, type Locale } from "../data/portfolio";
+
+interface Props {
+	lang: Locale;
+}
+
+const { lang } = Astro.props;
+const content = portfolio[lang];
+---
+
+<Layout title={content.meta.title} description={content.meta.description} lang={lang}>
+	<Header lang={lang} content={content} />
+
+	<main class="max-w-4xl mx-auto px-5 sm:px-8 pb-16 flex flex-col gap-12">
+		<Hero hero={content.hero} role={content.profile.role} />
+		<About about={content.about} />
+		<Experience experience={content.experience} />
+		<Projects projects={content.projects} />
+		<Technologies technologies={content.technologies} />
+		<Education education={content.education} />
+		<Contact contact={content.contact} profile={content.profile} />
+		<Footer footer={content.footer} profile={content.profile} />
+	</main>
+</Layout>

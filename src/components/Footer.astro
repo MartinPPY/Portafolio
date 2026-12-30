@@ -1,0 +1,22 @@
+---
+import type { PortfolioContent } from "../data/portfolio";
+
+interface Props {
+	footer: PortfolioContent["footer"];
+	profile: PortfolioContent["profile"];
+}
+
+const { footer, profile } = Astro.props;
+---
+
+<footer class="pt-8 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink-muted">
+	<p>{footer.copyright}</p>
+	<div class="flex items-center gap-4">
+		<a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">
+			GitHub
+		</a>
+		<a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">
+			LinkedIn
+		</a>
+	</div>
+</footer>

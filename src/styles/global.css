@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+	--surface: #f8f9ff;
+	--surface-card: #ffffff;
+	--surface-subtle: #eff4ff;
+	--ink: #0b1c30;
+	--ink-muted: #3e4947;
+	--border: #bdc9c6;
+	--accent: #005c55;
+	--accent-hover: #0f766e;
+	--accent-ink: #ffffff;
+	--secondary: #0051d5;
+	--secondary-ink: #ffffff;
+	--error: #ba1a1a;
+}
+
+.dark {
+	--surface: #031427;
+	--surface-card: #0b1c30;
+	--surface-subtle: #102034;
+	--ink: #d3e4fe;
+	--ink-muted: #bdc9c6;
+	--border: #2a3a4f;
+	--accent: #80d5cb;
+	--accent-hover: #5ec4b9;
+	--accent-ink: #003733;
+	--secondary: #b4c5ff;
+	--secondary-ink: #002a78;
+	--error: #ffb4ab;
+}
+
+@theme inline {
+	--color-surface: var(--surface);
+	--color-surface-card: var(--surface-card);
+	--color-surface-subtle: var(--surface-subtle);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
+	--color-border: var(--border);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-ink: var(--accent-ink);
+	--color-secondary: var(--secondary);
+	--color-secondary-ink: var(--secondary-ink);
+	--color-error: var(--error);
+
+	--font-display: "Plus Jakarta Sans", sans-serif;
+	--font-sans: "Geist", sans-serif;
+	--font-mono: "Geist Mono", monospace;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+
+	body {
+		background-color: var(--surface);
+		color: var(--ink);
+		font-family: var(--font-sans);
+	}
+}
